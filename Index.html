@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia — 1 Mes de Aniversario</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6); }
+    }
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.1); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.1); }
+    }
+    @keyframes shimmer {
+      100% { left: 100%; }
+    }
+    @keyframes countdown-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+    }
+    
+    /* Animaciones mejoradas para girasoles */
+    @keyframes sunflower-grow {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      30% { transform: scale(0.3) rotate(-10deg); opacity: 0.5; }
+      60% { transform: scale(0.7) rotate(5deg); opacity: 0.8; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes sunflower-petal-glow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+    @keyframes sunflower-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-5px) rotate(2deg); }
+      75% { transform: translateY(5px) rotate(-2deg); }
+    }
+    @keyframes particle-burst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    @keyframes ripple-expand {
+      0% { transform: scale(0); opacity: 0.8; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    @keyframes leaf-grow {
+      0% { transform: scale(0) rotate(-20deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-delay { animation: float 6s ease-in-out infinite; animation-delay: 2s; }
+    .animate-float-delay-2 { animation: float 6s ease-in-out infinite; animation-delay: 4s; }
+    .gradient-text {
+      background: linear-gradient(90deg, #f472b6, #a855f7, #3b82f6, #f472b6);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-shift 6s ease infinite;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    /* Girasol mejorado */
+    .sunflower-container {
+      position: absolute;
+      width: 50px;
+      pointer-events: none;
+      z-index: 10;
+      animation: sunflower-grow 1s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .sunflower-container .stem {
+      width: 4px;
+      height: 60px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #166534, #22c55e, #166534);
+      border-radius: 2px;
+      position: relative;
+      animation: stem-grow 1s ease-out forwards;
+      transform-origin: bottom;
+    }
+    .sunflower-container .stem::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 20px;
+      width: 16px;
+      height: 8px;
+      background: #166534;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-30deg);
+      animation: leaf-grow 0.8s ease-out 0.3s both;
+    }
+    .sunflower-container .stem::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 35px;
+      width: 14px;
+      height: 7px;
+      background: #15803d;
+      border-radius: 50% 50% 0 0;
+      transform: rotate(30deg);
+      animation: leaf-grow 0.8s ease-out 0.5s both;
+    }
+    .sunflower-container .head {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto -8px;
+      position: relative;
+      z-index: 2;
+      animation: sunflower-petal-glow 2s ease-in-out infinite;
+    }
+    .sunflower-container .head .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle at 40% 40%, #78350f, #451a03);
+      border-radius: 50%;
+      z-index: 5;
+      box-shadow: inset -2px -2px 4px rgba(0,0,0,0.5), inset 2px 2px 4px rgba(255,255,255,0.1);
+    }
+    .sunflower-container .head .petal,
+    .sunflower-container .head .petal-inner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center bottom;
+    }
+    .sunflower-container .head .petal {
+      width: 14px;
+      height: 20px;
+      margin-left: -7px;
+      margin-top: -20px;
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      border-radius: 50% 50% 20% 20%;
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(251, 191, 36, 0.3);
+    }
+    .sunflower-container .head .petal:nth-child(1) { transform: rotate(0deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(2) { transform: rotate(30deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(3) { transform: rotate(60deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(4) { transform: rotate(90deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(5) { transform: rotate(120deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(6) { transform: rotate(150deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(7) { transform: rotate(180deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(8) { transform: rotate(210deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(9) { transform: rotate(240deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(10) { transform: rotate(270deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(11) { transform: rotate(300deg) translateY(-22px); }
+    .sunflower-container .head .petal:nth-child(12) { transform: rotate(330deg) translateY(-22px); }
+    
+    .sunflower-container .head .petal-inner {
+      width: 8px;
+      height: 12px;
+      margin-left: -4px;
+      margin-top: -12px;
+      background: linear-gradient(180deg, #fcd34d, #fbbf24);
+      border-radius: 50% 50% 20% 20%;
+      z-index: 3;
+      box-shadow: 0 1px 2px rgba(251, 191, 36, 0.2);
+    }
+    .sunflower-container .head .petal-inner:nth-child(13) { transform: rotate(15deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(14) { transform: rotate(45deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(15) { transform: rotate(75deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(16) { transform: rotate(105deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(17) { transform: rotate(135deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(18) { transform: rotate(165deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(19) { transform: rotate(195deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(20) { transform: rotate(225deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(21) { transform: rotate(255deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(22) { transform: rotate(285deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(23) { transform: rotate(315deg) translateY(-14px); }
+    .sunflower-container .head .petal-inner:nth-child(24) { transform: rotate(345deg) translateY(-14px); }
+
+    /* Efectos de partículas */
+    .particle-burst {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      animation: particle-burst 0.8s ease-out forwards;
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(251, 191, 36, 0.4);
+      pointer-events: none;
+      z-index: 5;
+      animation: ripple-expand 0.8s ease-out forwards;
+    }
+    
+    /* Contador mejorado */
+    .countdown-number {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.05em;
+      transition: all 0.3s ease;
+    }
+    .countdown-number.changing {
+      animation: countdown-pulse 0.3s ease-in-out;
+    }
+    .countdown-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .countdown-unit .label {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      opacity: 0.6;
+    }
+    .countdown-wrapper {
+      perspective: 600px;
+    }
+    .countdown-block {
+      position: relative;
+      width: 80px;
+      height: 90px;
+      background: rgba(15, 23, 42, 0.8);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .countdown-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(236, 72, 153, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .countdown-block:hover::before {
+      opacity: 1;
+    }
+    .countdown-block .number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      z-index: 1;
+      text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+    }
+    .countdown-block .glow-ring {
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      padding: 2px;
+      background: conic-gradient(from 0deg, #a855f7, #ec4899, #3b82f6, #a855f7);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+    }
+    .countdown-block:hover .glow-ring {
+      opacity: 1;
+      animation: gradient-shift 3s linear infinite;
+    }
+    .countdown-block .progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      border-radius: 0 0 16px 16px;
+      transition: width 1s linear;
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti-fall 3s ease-out forwards;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .countdown-block {
+        width: 60px;
+        height: 70px;
+      }
+      .countdown-block .number {
+        font-size: 1.8rem;
+      }
+      .sunflower-container {
+        width: 40px;
+      }
+      .sunflower-container .head {
+        width: 40px;
+        height: 40px;
+      }
+      .sunflower-container .head .center {
+        width: 14px;
+        height: 14px;
+      }
+      .sunflower-container .head .petal {
+        width: 10px;
+        height: 16px;
+        margin-left: -5px;
+        margin-top: -16px;
+      }
+      .sunflower-container .head .petal:nth-child(n) {
+        transform-origin: center bottom;
+      }
+      .sunflower-container .head .petal-inner {
+        width: 6px;
+        height: 10px;
+        margin-left: -3px;
+        margin-top: -10px;
+      }
+      .sunflower-container .stem {
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-white overflow-x-hidden">
+
+  <!-- Floating Particles Background -->
+  <div class="fixed inset-0 pointer-events-none z-0" id="particles"></div>
+
+  <!-- Section 1: Hero -->
+  <section class="min-h-screen flex flex-col items-center justify-center p-6 relative z-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-950/50 to-slate-900"></div>
+    
+    <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-purple-500/10 blur-xl animate-float"></div>
+    <div class="absolute bottom-32 right-16 w-32 h-32 rounded-full bg-pink-500/10 blur-xl animate-float-delay"></div>
+    <div class="absolute top-1/3 left-1/4 w-16 h-16 rounded-full bg-blue-500/10 blur-xl animate-float-delay-2"></div>
+
+    <div class="relative z-10 text-center max-w-3xl mx-auto space-y-8">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs tracking-[0.2em] uppercase shimmer">
+        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+        1 Mes de Aniversario
+      </div>
+
+      <div class="space-y-4">
+        <h1 class="text-5xl md:text-7xl font-bold gradient-text leading-tight">
+          Nuestra Historia
+        </h1>
+        <div class="text-2xl md:text-3xl text-slate-300 font-light">
+          empezó con un <span class="text-green-400 font-mono">print()</span>
+        </div>
+      </div>
+
+      <p class="text-slate-400 text-lg max-w-lg mx-auto leading-relaxed">
+        De una historia en Facebook, a <span class="text-pink-400 font-semibold">679 km</span> de distancia,<br>
+        a lo más importante de mi día a día.
+      </p>
+
+      <!-- Sorpresa Countdown -->
+      <div class="mt-10 glass-card rounded-3xl p-8 border border-purple-500/20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-purple-500/5 to-blue-500/5"></div>
+        
+        <div class="absolute -top-20 -right-20 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-pink-500/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <span class="text-3xl animate-float">🎁</span>
+            <span class="text-sm tracking-[0.3em] uppercase text-purple-300 font-semibold">Sorpresa en camino</span>
+            <span class="text-3xl animate-float-delay">🎁</span>
+          </div>
+
+          <div class="text-center mb-4">
+            <span class="text-4xl font-bold text-pink-400" id="total-days">9</span>
+            <span class="text-xl text-slate-400 ml-2">días para el gran día</span>
+          </div>
+
+          <div class="flex justify-center gap-2 md:gap-4 countdown-wrapper" id="countdown">
+            <div class="countdown-unit">
+              <div class="countdown-block relative group">
+                <div class="glow-ring"></div>
+                <span class="number text-pink-400 countdown-number" id="days">9</span>
+                <div class="progress-bar" id="days-progress" style="width: 100%;"></div>
+              </div>
+              <span class="label text-pink-400/60">Días</span>
+            </div>
+            
+            <div class="flex items-center text-2xl text-slate-600 font-bold -mt-2">:</div>
+            
+            <div class="countdown-unit">
+              <div class="countdown-block relative group">
+                <div class="glow-ring"></div>
+                <span class="number text-purple-400 countdown-number" id="hours">00</span>
+                <div class="progress-bar" id="hours-progress" style="width: 0%;"></div>
+              </div>
+              <span class="label text-purple-400/60">Horas</span>
+            </div>
+            
+            <div class="flex items-center text-2xl text-slate-600 font-bold -mt-2">:</div>
+            
+            <div class="countdown-unit">
+              <div class="countdown-block relative group">
+                <div class="glow-ring"></div>
+                <span class="number text-blue-400 countdown-number" id="minutes">00</span>
+                <div class="progress-bar" id="minutes-progress" style="width: 0%;"></div>
+              </div>
+              <span class="label text-blue-400/60">Minutos</span>
+            </div>
+            
+            <div class="flex items-center text-2xl text-slate-600 font-bold -mt-2">:</div>
+            
+            <div class="countdown-unit">
+              <div class="countdown-block relative group">
+                <div class="glow-ring"></div>
+                <span class="number text-green-400 countdown-number" id="seconds">00</span>
+                <div class="progress-bar" id="seconds-progress" style="width: 0%;"></div>
+              </div>
+              <span class="label text-green-400/60">Segundos</span>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex justify-between text-xs text-slate-500 mb-1">
+              <span>0%</span>
+              <span id="progress-label">0% completado</span>
+              <span>100%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-700/50 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 rounded-full transition-all duration-1000" 
+                   id="total-progress" 
+                   style="width: 0%; background-size: 200% 100%; animation: gradient-shift 3s ease infinite;">
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 text-sm text-slate-400 italic">
+            "Algunas sorpresas no se escriben en código... pero esta sí"
+          </div>
+        </div>
+      </div>
+
+      <div class="animate-bounce mt-8">
+        <svg class="w-6 h-6 mx-auto text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: The Code Story -->
+  <section class="min-h-screen flex items-center justify-center p-6 relative z-10">
+    <div class="max-w-4xl w-full scroll-reveal">
+      <div class="text-center mb-10">
+        <span class="text-green-400 font-mono text-sm"># El código que nos unió</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-white mt-2">El <span class="text-green-400">commit</span> más importante</h2>
+      </div>
+      
+      <div class="glass-card rounded-3xl overflow-hidden border border-purple-500/20 shadow-2xl shadow-purple-500/10">
+        <div class="bg-slate-800 px-6 py-4 flex items-center gap-3 border-b border-slate-700">
+          <div class="flex gap-2">
+            <div class="w-3.5 h-3.5 rounded-full bg-red-400"></div>
+            <div class="w-3.5 h-3.5 rounded-full bg-yellow-400"></div>
+            <div class="w-3.5 h-3.5 rounded-full bg-green-400"></div>
+          </div>
+          <div class="flex-1 text-center">
+            <span class="text-xs text-slate-400 font-mono">nuestra_historia.py — 1 mes de amor</span>
+          </div>
+          <div class="text-xs text-slate-500 font-mono">UTF-8</div>
+        </div>
+        <div class="p-6 md:p-10 overflow-x-auto bg-slate-900/80">
+          <pre class="text-sm md:text-base font-mono leading-loose">
+<span class="text-slate-500"># ╔══════════════════════════════════════════════════════╗</span>
+<span class="text-slate-500"># ║  15 de julio, 2026 — Feliz primer mes, mi amor    ║</span>
+<span class="text-slate-500"># ╚══════════════════════════════════════════════════════╝</span>
+
+<span class="text-purple-400">import</span> <span class="text-yellow-300">destino</span>
+<span class="text-purple-400">from</span> <span class="text-yellow-300">corazon</span> <span class="text-purple-400">import</span> <span class="text-yellow-300">Amor</span>, <span class="text-yellow-300">Paciencia</span>
+
+<span class="text-purple-400">class</span> <span class="text-yellow-300">Nosotros</span>:
+    <span class="text-slate-500">"""Dos ingenieros, un código, y un destino."""</span>
+    
+    <span class="text-purple-400">def</span> <span class="text-blue-300">__init__</span>(self):
+        self.she = <span class="text-pink-300">"Ing. Comercial | Diplomado Data Analytics 📊"</span>
+        self.he = <span class="text-blue-300">"Ing. de Sistemas 💻"</span>
+        self.origen = <span class="text-orange-300">"Un fragmento de Python en una historia de FB"</span>
+        self.distancia = <span class="text-yellow-300">679</span>  <span class="text-slate-500"># km: La Paz → Potosí 🇧🇴</span>
+        
+    <span class="text-purple-400">def</span> <span class="text-blue-300">inicio</span>(self):
+        <span class="text-slate-500"># Ninguno buscaba una relación...</span>
+        buscando_amor = <span class="text-red-400">False</span>
+        
+        <span class="text-slate-500"># Ella dijo que no podía</span>
+        <span class="text-slate-500"># Yo acepté, pero no dejé de amar</span>
+        <span class="text-slate-500"># A veces el amor no entiende de condiciones</span>
+        
+        <span class="text-purple-400">while</span> <span class="text-red-400">True</span>:
+            <span class="text-purple-400">if</span> conexion.diaria > <span class="text-yellow-300">0</span>:
+                buscando_amor = <span class="text-green-400">"Ya no importa, la encontré"</span>
+                <span class="text-purple-400">break</span>
+                
+    <span class="text-purple-400">def</span> <span class="text-blue-300">evolucion</span>(self):
+        <span class="text-slate-500"># Día a día, a pesar de los 679 km</span>
+        <span class="text-purple-400">for</span> dia <span class="text-purple-400">in</span> <span class="text-blue-300">range</span>(<span class="text-yellow-300">30</span>):
+            experiencias = <span class="text-green-400">True</span>
+            ella_es_importante = <span class="text-green-400">True</span>
+            
+        <span class="text-purple-400">return</span> <span class="text-pink-300">"La persona más importante de mi vida"</span>
+        
+    <span class="text-purple-400">def</span> <span class="text-blue-300">sorpresa</span>(self):
+        <span class="text-slate-500"># En 9 días...</span>
+        <span class="text-slate-500"># La Paz → Potosí = un viaje que vale cada km</span>
+        <span class="text-purple-400">return</span> <span class="text-orange-300">"🎁 Sorpresa en camino..."</span>
+
+<span class="text-slate-500"># Ejecutar nuestra historia</span>
+<span class="text-yellow-300">nosotros</span> = Nosotros()
+<span class="text-yellow-300">resultado</span> = nosotros.evolucion()
+
+<span class="text-green-400">print</span>(<span class="text-orange-300">f"Feliz primer mes, {resultado} ❤️"</span>)
+<span class="text-green-400">print</span>(<span class="text-orange-300">"Gracias por ser quien eres. Te amo."</span>)</pre>
+        </div>
+        <div class="px-6 py-4 bg-slate-800/50 border-t border-slate-700 flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-green-400"></span>
+            Python 3.12 — Ejecutando con amor
+          </div>
+          <div class="text-xs text-slate-500 font-mono">Output: Feliz primer mes ❤️</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Distance -->
+  <section class="min-h-screen flex items-center justify-center p-6 relative z-10 bg-gradient-to-b from-slate-950 via-purple-950/30 to-slate-950">
+    <div class="max-w-5xl w-full scroll-reveal">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-5xl font-bold text-white">679 km no son <span class="text-pink-400">nada</span></h2>
+        <p class="text-slate-400 mt-4 text-lg">cuando dos corazones comparten el mismo código fuente</p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full transform -translate-y-1/2 opacity-30"></div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+          <div class="glass-card rounded-3xl p-8 border border-blue-500/20 hover:border-blue-400/50 transition-all duration-500 hover:scale-105 text-center group">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-3xl mb-4 group-hover:rotate-12 transition-transform duration-500 shadow-lg shadow-blue-500/30">
+              💻
+            </div>
+            <h3 class="text-2xl font-bold text-blue-400">La Paz</h3>
+            <div class="text-sm text-slate-400 mt-1">3,640 msnm</div>
+            <div class="mt-4 inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-300 text-xs">Ing. de Sistemas</div>
+            <div class="mt-3 text-xs text-slate-500">Él — El que vio código<br>y encontró amor</div>
+          </div>
+
+          <div class="text-center py-8 md:py-0">
+            <div class="relative inline-block">
+              <div class="text-7xl md:text-8xl font-bold gradient-text heart-beat">679</div>
+              <div class="text-lg text-slate-400 tracking-[0.3em] uppercase">kilómetros</div>
+            </div>
+            <div class="mt-6 flex justify-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse" style="animation-delay:0.2s"></span>
+              <span class="w-2 h-2 rounded-full bg-pink-400 animate-pulse" style="animation-delay:0.4s"></span>
+            </div>
+            <div class="mt-4 text-sm text-slate-500 italic">"Pero 0 km en el corazón"</div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-8 border border-pink-500/20 hover:border-pink-400/50 transition-all duration-500 hover:scale-105 text-center group">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center text-3xl mb-4 group-hover:-rotate-12 transition-transform duration-500 shadow-lg shadow-pink-500/30">
+              📊
+            </div>
+            <h3 class="text-2xl font-bold text-pink-400">Potosí</h3>
+            <div class="text-sm text-slate-400 mt-1">4,070 msnm</div>
+            <div class="mt-4 inline-block px-3 py-1 rounded-full bg-pink-500/10 text-pink-300 text-xs">Ing. Comercial</div>
+            <div class="mt-3 text-xs text-slate-500">Ella — La del diplomado<br>de Análisis de Datos</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+          <div class="glass-card rounded-2xl p-6 text-center border border-white/5 hover:border-purple-500/30 transition-all">
+            <div class="text-4xl font-bold text-purple-400">30</div>
+            <div class="text-xs text-slate-500 mt-1">días de amor</div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center border border-white/5 hover:border-pink-500/30 transition-all">
+            <div class="text-4xl font-bold text-pink-400">∞</div>
+            <div class="text-xs text-slate-500 mt-1">mensajes enviados</div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center border border-white/5 hover:border-blue-500/30 transition-all">
+            <div class="text-4xl font-bold text-blue-400">∞</div>
+            <div class="text-xs text-slate-500 mt-1">horas en llamada</div>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center border border-white/5 hover:border-green-500/30 transition-all">
+            <div class="text-4xl font-bold text-green-400">1</div>
+            <div class="text-xs text-slate-500 mt-1">corazón compartido</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Timeline -->
+  <section class="min-h-screen flex items-center justify-center p-6 relative z-10">
+    <div class="max-w-3xl w-full scroll-reveal">
+      <div class="text-center mb-16">
+        <span class="text-purple-400 text-sm tracking-widest uppercase">Nuestra línea de tiempo</span>
+        <h2 class="text-3xl md:text-5xl font-bold text-white mt-2">Cada día cuenta</h2>
+      </div>
+
+      <div class="relative">
+        <div class="absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-pink-500 to-green-500 transform md:-translate-x-1/2"></div>
+        
+        <div class="relative flex flex-col md:flex-row items-start md:items-center mb-12">
+          <div class="md:w-1/2 md:pr-12 md:text-right">
+            <div class="glass-card rounded-2xl p-6 border border-purple-500/20 hover:border-purple-400/50 transition-all">
+              <div class="text-sm text-purple-400 font-mono mb-1">Día 0</div>
+              <h3 class="text-xl font-bold text-white mb-2">La historia en Facebook</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">Un fragmento de Python en tu historia. Yo vi código. Yo vi a alguien que compartía mi mundo.</p>
+            </div>
+          </div>
+          <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full bg-purple-500 border-4 border-slate-950 shadow-lg shadow-purple-500/50 z-10"></div>
+          <div class="md:w-1/2 md:pl-12 mt-4 md:mt-0"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start md:items-center mb-12">
+          <div class="md:w-1/2 md:pr-12 md:text-right"></div>
+          <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full bg-blue-500 border-4 border-slate-950 shadow-lg shadow-blue-500/50 z-10"></div>
+          <div class="md:w-1/2 md:pl-12 mt-4 md:mt-0">
+            <div class="glass-card rounded-2xl p-6 border border-blue-500/20 hover:border-blue-400/50 transition-all">
+              <div class="text-sm text-blue-400 font-mono mb-1">Primeros días</div>
+              <h3 class="text-xl font-bold text-white mb-2">"No puedo estar en una relación"</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">Lo acepté. Pero seguí tratándote con el amor que ya sentía, aunque no entendía de dónde venía.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start md:items-center mb-12">
+          <div class="md:w-1/2 md:pr-12 md:text-right">
+            <div class="glass-card rounded-2xl p-6 border border-pink-500/20 hover:border-pink-400/50 transition-all">
+              <div class="text-sm text-pink-400 font-mono mb-1">Día a día</div>
+              <h3 class="text-xl font-bold text-white mb-2">Te convertiste en importante</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">Cada mensaje, cada llamada, cada momento. A 679 km, pero más cerca que nunca.</p>
+            </div>
+          </div>
+          <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-5 h-5 rounded-full bg-pink-500 border-4 border-slate-950 shadow-lg shadow-pink-500/50 z-10"></div>
+          <div class="md:w-1/2 md:pl-12 mt-4 md:mt-0"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row items-start md:items-center">
+          <div class="md:w-1/2 md:pr-12 md:text-right"></div>
+          <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-green-500 border-4 border-slate-950 shadow-lg shadow-green-500/50 z-10 animate-pulse"></div>
+          <div class="md:w-1/2 md:pl-12 mt-4 md:mt-0">
+            <div class="glass-card rounded-2xl p-6 border border-green-500/20 hover:border-green-400/50 transition-all relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-20 h-20 bg-green-500/10 rounded-full blur-xl"></div>
+              <div class="text-sm text-green-400 font-mono mb-1">Hoy — 1 mes + 9 días</div>
+              <h3 class="text-xl font-bold text-white mb-2">Feliz Aniversario + Sorpresa 🎁</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">30 días de experiencias. Y en 9 días... una sorpresa que no esperas. La Paz → Potosí.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Sunflowers - MEJORADA -->
+  <section class="min-h-screen flex flex-col items-center justify-center p-6 relative z-10 bg-gradient-to-b from-slate-950 via-yellow-950/20 to-slate-950 overflow-hidden">
+    <!-- Girasoles decorativos de fondo -->
+    <div class="absolute bottom-0 left-0 right-0 flex justify-around items-end opacity-10 pointer-events-none">
+      <div style="animation: sway 4s ease-in-out infinite;">
+        <div class="sunflower-head" style="width:60px;height:60px;"></div>
+        <div class="sunflower-stem" style="height:100px;"></div>
+      </div>
+      <div style="animation: sway 5s ease-in-out infinite; animation-delay:1s;">
+        <div class="sunflower-head" style="width:50px;height:50px;"></div>
+        <div class="sunflower-stem" style="height:80px;"></div>
+      </div>
+      <div style="animation: sway 4.5s ease-in-out infinite; animation-delay:0.5s;">
+        <div class="sunflower-head" style="width:70px;height:70px;"></div>
+        <div class="sunflower-stem" style="height:120px;"></div>
+      </div>
+      <div style="animation: sway 5.5s ease-in-out infinite; animation-delay:1.5s;">
+        <div class="sunflower-head" style="width:55px;height:55px;"></div>
+        <div class="sunflower-stem" style="height:90px;"></div>
+      </div>
+      <div style="animation: sway 4s ease-in-out infinite; animation-delay:2s;">
+        <div class="sunflower-head" style="width:65px;height:65px;"></div>
+        <div class="sunflower-stem" style="height:110px;"></div>
+      </div>
+    </div>
+
+    <div class="max-w-4xl w-full text-center relative z-10 scroll-reveal">
+      <div class="text-6xl mb-6 animate-float">🌻</div>
+      <h2 class="text-4xl md:text-6xl font-bold text-white mb-6">
+        Como los <span class="text-yellow-400">girasoles</span>
+      </h2>
+      <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-8">
+        Que siempre giran hacia la luz,<br>
+        yo giro hacia ti, sin importar los <span class="text-yellow-400 font-bold">679 km</span> que nos separan.<br>
+        Cada día espero tu mensaje como el girasol espera el amanecer.
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="glass-card rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-400/50 transition-all">
+          <div class="text-4xl mb-3">☀️</div>
+          <h3 class="text-lg font-bold text-yellow-400">Mi sol</h3>
+          <p class="text-sm text-slate-400 mt-2">Eres la luz que ilumina mis días, aunque estés a 679 km.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-400/50 transition-all">
+          <div class="text-4xl mb-3">🌻</div>
+          <h3 class="text-lg font-bold text-yellow-400">Mi girasol</h3>
+          <p class="text-sm text-slate-400 mt-2">Siempre girando hacia ti, sin importar la distancia.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 border border-yellow-500/20 hover:border-yellow-400/50 transition-all">
+          <div class="text-4xl mb-3">💛</div>
+          <h3 class="text-lg font-bold text-yellow-400">Mi amarillo</h3>
+          <p class="text-sm text-slate-400 mt-2">El color de la felicidad que me das cada día.</p>
+        </div>
+      </div>
+
+      <!-- Campo de girasoles MEJORADO -->
+      <div class="mt-16 glass-card rounded-3xl p-8 border border-yellow-500/20">
+        <h3 class="text-xl font-bold text-yellow-400 mb-6">Haz clic para sembrar un girasol 🌻</h3>
+        <div id="sunflower-field" class="h-64 md:h-80 bg-gradient-to-t from-yellow-900/20 to-transparent rounded-2xl relative overflow-hidden cursor-pointer border border-yellow-500/10 hover:border-yellow-500/30 transition-all">
+          <div class="absolute inset-0 flex items-center justify-center text-slate-500 text-sm pointer-events-none" id="field-text">
+            🌱 Toca aquí para sembrar amor
+          </div>
+          
+          <!-- Contador de girasoles -->
+          <div id="sunflower-counter" class="absolute top-4 right-4 glass-card px-4 py-2 rounded-xl border border-yellow-500/20 text-sm text-yellow-400 opacity-0 transition-opacity duration-500">
+            🌻 <span id="sunflower-count">0</span>
+          </div>
+        </div>
+        
+        <!-- Mensaje motivacional -->
+        <div id="sunflower-message" class="mt-4 text-sm text-slate-400 transition-opacity duration-500 opacity-0">
+          💛 Cada girasol representa un momento de amor compartido
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Cartoon Prompts -->
+  <section class="min-h-screen flex flex-col items-center justify-center p-6 relative z-10 bg-gradient-to-b from-slate-950 via-purple-950/20 to-slate-950">
+    <div class="max-w-5xl w-full scroll-reveal">
+      <div class="text-center mb-16">
+        <div class="inline-block px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs tracking-widest uppercase mb-4">
+          ✨ Galería de Caricaturas con IA
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold text-white">Nuestra Historia <span class="text-purple-400">Ilustrada</span></h2>
+        <p class="text-slate-400 mt-4 text-lg">Imágenes generadas con Inteligencia Artificial basadas en nuestra relación. Haz clic en cualquier tarjeta para copiar el prompt.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tarjeta Pixar -->
+        <div class="prompt-card glass-card rounded-2xl overflow-hidden border border-purple-500/20 hover:border-purple-400/50 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col group" onclick="copyPrompt(this)">
+          <div class="relative w-full aspect-video overflow-hidden bg-slate-900">
+            <img src="images/pixar_couple.png" alt="Estilo Pixar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2 flex items-center justify-between">
+                <span>Estilo Pixar — Pareja a distancia</span>
+                <span class="text-xl">🎨</span>
+              </h3>
+              <div class="bg-slate-900/60 rounded-xl p-3 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed mb-4 relative overflow-hidden group/prompt">
+                <span class="text-green-400 font-mono">"Pixar style 3D render, cute couple in a long distance relationship, boy is a systems engineer with glasses and laptop with Python code, girl is a commercial engineer with data analytics charts and graphs, they are connected by a glowing line across a map of Bolivia from La Paz to Potosi, warm lighting, heartwarming scene, 8k, highly detailed --ar 16:9"</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center justify-between mt-auto">
+              <div class="flex gap-1">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">Pixar</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">3D</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">Bolivia</span>
+              </div>
+              <span class="text-xs text-purple-400 font-semibold flex items-center gap-1 group-hover:text-purple-300 transition-colors">
+                <span>📋 Copiar Prompt</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Anime -->
+        <div class="prompt-card glass-card rounded-2xl overflow-hidden border border-blue-500/20 hover:border-blue-400/50 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col group" onclick="copyPrompt(this)">
+          <div class="relative w-full aspect-video overflow-hidden bg-slate-900">
+            <img src="images/anime_couple.png" alt="Estilo Anime" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2 flex items-center justify-between">
+                <span>Estilo Anime — Código y Amor</span>
+                <span class="text-xl">💻</span>
+              </h3>
+              <div class="bg-slate-900/60 rounded-xl p-3 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed mb-4 relative overflow-hidden group/prompt">
+                <span class="text-green-400 font-mono">"Anime style illustration, romantic scene, systems engineer boy and commercial engineer girl sitting back to back in different cities (La Paz and Potosi Bolivia), both looking at their phones with loving expressions, floating Python code and data charts connecting them in the air like magic, soft pastel colors, Studio Ghibli inspired, dreamy atmosphere --ar 16:9 --niji 5"</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center justify-between mt-auto">
+              <div class="flex gap-1">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">Anime</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">Ghibli</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">Niji 5</span>
+              </div>
+              <span class="text-xs text-blue-400 font-semibold flex items-center gap-1 group-hover:text-blue-300 transition-colors">
+                <span>📋 Copiar Prompt</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Acuarela -->
+        <div class="prompt-card glass-card rounded-2xl overflow-hidden border border-pink-500/20 hover:border-pink-400/50 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col group" onclick="copyPrompt(this)">
+          <div class="relative w-full aspect-[3/2] overflow-hidden bg-slate-900">
+            <img src="images/watercolor_sunflowers.png" alt="Estilo Acuarela" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2 flex items-center justify-between">
+                <span>Estilo Acuarela — Campo de Girasoles</span>
+                <span class="text-xl">🌻</span>
+              </h3>
+              <div class="bg-slate-900/60 rounded-xl p-3 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed mb-4 relative overflow-hidden group/prompt">
+                <span class="text-green-400 font-mono">"Watercolor illustration, romantic couple standing in a field of sunflowers, boy wearing casual tech clothes with a laptop bag, girl wearing elegant business casual with a tablet showing data dashboards, sunset in the Bolivian altiplano background, warm golden light, sunflowers taller than them, love and tenderness, soft brush strokes, artistic masterpiece --ar 3:2"</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center justify-between mt-auto">
+              <div class="flex gap-1">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">Acuarela</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Girasoles</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-300 border border-orange-500/20">Altiplano</span>
+              </div>
+              <span class="text-xs text-pink-400 font-semibold flex items-center gap-1 group-hover:text-pink-300 transition-colors">
+                <span>📋 Copiar Prompt</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Minimalista -->
+        <div class="prompt-card glass-card rounded-2xl overflow-hidden border border-green-500/20 hover:border-green-400/50 hover:scale-[1.02] transition-all duration-300 cursor-pointer flex flex-col group" onclick="copyPrompt(this)">
+          <div class="relative w-full aspect-square overflow-hidden bg-slate-900">
+            <img src="images/minimalist_couple.png" alt="Estilo Minimalista" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white mb-2 flex items-center justify-between">
+                <span>Estilo Minimalista — Python Love</span>
+                <span class="text-xl">🐍</span>
+              </h3>
+              <div class="bg-slate-900/60 rounded-xl p-3 border border-slate-800 font-mono text-[11px] text-slate-300 leading-relaxed mb-4 relative overflow-hidden group/prompt">
+                <span class="text-green-400 font-mono">"Minimalist flat design illustration, cute chibi couple, boy with glasses holding a Python snake mascot, girl holding a pie chart and bar graph, they are sitting on a giant laptop keyboard, floating hearts made of code syntax, clean white background with subtle gradient, modern vector art style, cute and romantic --ar 1:1"</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center justify-between mt-auto">
+              <div class="flex gap-1">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-300 border border-green-500/20">Minimalista</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Chibi</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20">Python</span>
+              </div>
+              <span class="text-xs text-green-400 font-semibold flex items-center gap-1 group-hover:text-green-300 transition-colors">
+                <span>📋 Copiar Prompt</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta Cinematic -->
+        <div class="prompt-card glass-card rounded-2xl overflow-hidden border border-yellow-500/20 hover:border-yellow-400/50 hover:scale-[1.01] transition-all duration-300 cursor-pointer md:col-span-2 flex flex-col md:flex-row group" onclick="copyPrompt(this)">
+          <div class="relative w-full md:w-2/5 aspect-[3/4] md:aspect-auto overflow-hidden bg-slate-900 shrink-0">
+            <img src="images/cinematic_reunion.png" alt="Estilo Cinematic" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60"></div>
+          </div>
+          <div class="p-6 md:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white mb-3 flex items-center justify-between">
+                <span>Estilo Cinematic — Reencuentro en Potosí</span>
+                <span class="text-2xl">🎬</span>
+              </h3>
+              <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800 font-mono text-[11px] md:text-xs text-slate-300 leading-relaxed mb-6 relative overflow-hidden">
+                <span class="text-green-400 font-mono">"Cinematic movie poster style, dramatic romantic reunion scene, young couple hugging in the historic streets of Potosi Bolivia with colonial architecture, golden hour lighting, boy is a systems engineer, girl is a commercial engineer in her graduation gown, sunflowers everywhere, emotional and heartwarming, photorealistic, 8k, cinematic color grading, lens flare, depth of field --ar 2:3"</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 items-center justify-between mt-auto">
+              <div class="flex gap-1.5">
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/20">Cinematic</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/10 text-orange-300 border border-orange-500/20">Potosí</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/20">Reencuentro</span>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-green-500/10 text-green-300 border border-green-500/20">8K</span>
+              </div>
+              <span class="text-xs text-yellow-400 font-semibold flex items-center gap-1 group-hover:text-yellow-300 transition-colors">
+                <span>📋 Copiar Prompt</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 glass-card rounded-2xl p-6 border border-purple-500/20 text-center">
+        <p class="text-slate-400 text-sm">💡 <span class="text-purple-300">Tip:</span> Puedes personalizar los prompts cambiando detalles como color de cabello, ropa, o agregando elementos específicos de su historia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Final Message -->
+  <section class="min-h-screen flex items-center justify-center p-6 relative z-10 bg-gradient-to-t from-slate-900 via-purple-950/40 to-slate-900">
+    <div class="max-w-3xl text-center space-y-8 scroll-reveal">
+      <div class="text-7xl animate-float">💻❤️📊</div>
+      
+      <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight">
+        Gracias por<br><span class="gradient-text">existir</span>
+      </h2>
+      
+      <div class="glass-card rounded-3xl p-8 md:p-12 border border-white/10 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-40 h-40 bg-purple-500/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-pink-500/20 rounded-full blur-3xl"></div>
+        
+        <p class="text-lg md:text-xl text-slate-300 leading-relaxed relative z-10">
+          De un <span class="text-green-400 font-mono">print()</span> a ser la persona más importante de mi vida.<br><br>
+          De "no buscaba una relación" a no poder imaginar un día sin ti.<br><br>
+          De La Paz a Potosí, con <span class="text-yellow-400 font-bold">679 km</span> de por medio,<br>
+          pero con el corazón en el mismo lugar.<br><br>
+          <span class="text-pink-400 italic">"Ella es importante para mí. Y eso no tiene distancia."</span>
+        </p>
+      </div>
+
+      <div class="pt-4">
+        <div class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 text-white font-bold text-lg shadow-2xl shadow-purple-500/30 animate-pulse">
+          <span>🎁</span>
+          <span id="remaining-message">9 días para la sorpresa</span>
+          <span>🎁</span>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-4 pt-4">
+        <span class="text-3xl animate-float">🌻</span>
+        <span class="text-3xl animate-float-delay">💛</span>
+        <span class="text-3xl animate-float-delay-2">🌻</span>
+      </div>
+
+      <div class="text-xs text-slate-600 pt-8 tracking-wider">
+        CON AMOR, TU ING. DE SISTEMAS | LA PAZ → POTOSÍ | 679 KM DE AMOR | 15 DE JULIO, 2026
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Countdown to July 24, 2026
+    const targetDate = new Date('2026-07-24T00:00:00');
+    
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+      
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        document.getElementById('total-days').textContent = '0';
+        document.getElementById('remaining-message').textContent = '¡La sorpresa ya llegó! 🎉';
+        document.getElementById('total-progress').style.width = '100%';
+        document.getElementById('progress-label').textContent = '¡Completado! 🎉';
+        launchConfetti();
+        return;
+      }
+      
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      const totalDays = 30;
+      const progress = ((totalDays - days) / totalDays) * 100;
+      
+      document.getElementById('total-days').textContent = days;
+      
+      if (days === 0) {
+        document.getElementById('remaining-message').textContent = '¡Hoy es el gran día! 🎉';
+      } else if (days === 1) {
+        document.getElementById('remaining-message').textContent = 'Mañana es el gran día 🎁';
+      } else {
+        document.getElementById('remaining-message').textContent = `${days} días para la sorpresa`;
+      }
+      
+      updateNumber('days', days);
+      updateNumber('hours', hours.toString().padStart(2, '0'));
+      updateNumber('minutes', minutes.toString().padStart(2, '0'));
+      updateNumber('seconds', seconds.toString().padStart(2, '0'));
+      
+      document.getElementById('days-progress').style.width = `${((totalDays - days) / totalDays) * 100}%`;
+      document.getElementById('hours-progress').style.width = `${(hours / 24) * 100}%`;
+      document.getElementById('minutes-progress').style.width = `${(minutes / 60) * 100}%`;
+      document.getElementById('seconds-progress').style.width = `${(seconds / 60) * 100}%`;
+      
+      document.getElementById('total-progress').style.width = `${Math.min(progress, 100)}%`;
+      document.getElementById('progress-label').textContent = `${Math.round(Math.min(progress, 100))}% completado`;
+    }
+    
+    function updateNumber(id, newValue) {
+      const element = document.getElementById(id);
+      const oldValue = element.textContent;
+      
+      if (oldValue !== newValue.toString()) {
+        element.textContent = newValue;
+        element.classList.remove('changing');
+        void element.offsetWidth;
+        element.classList.add('changing');
+        
+        const block = element.closest('.countdown-block');
+        if (block) {
+          block.style.transform = 'scale(1.05)';
+          setTimeout(() => {
+            block.style.transform = 'scale(1)';
+          }, 300);
+        }
+      }
+    }
+    
+    function launchConfetti() {
+      const colors = ['#a855f7', '#ec4899', '#3b82f6', '#fbbf24', '#22c55e', '#f472b6', '#8b5cf6'];
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti-piece';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.top = '-10px';
+        confetti.style.width = (Math.random() * 8 + 4) + 'px';
+        confetti.style.height = (Math.random() * 8 + 4) + 'px';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        confetti.style.animationDelay = (Math.random() * 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+      }
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Floating particles
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.top = Math.random() * 100 + '%';
+      particle.style.width = Math.random() * 4 + 2 + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.background = ['#a855f7', '#f472b6', '#3b82f6', '#fbbf24', '#22c55e'][Math.floor(Math.random() * 5)];
+      particle.style.opacity = Math.random() * 0.5 + 0.1;
+      particle.style.animation = `float ${Math.random() * 10 + 5}s ease-in-out infinite`;
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+    // ===== SUNFLOWER FIELD MEJORADO =====
+    const field = document.getElementById('sunflower-field');
+    const fieldText = document.getElementById('field-text');
+    const counter = document.getElementById('sunflower-counter');
+    const countDisplay = document.getElementById('sunflower-count');
+    const message = document.getElementById('sunflower-message');
+    let sunflowerCount = 0;
+    const messages = [
+      '💛 Cada girasol representa un momento de amor compartido',
+      '🌻 Sigue sembrando amor, cada flor es especial',
+      '💫 Así crece nuestro amor, flor a flor',
+      '🌟 Eres mi sol, yo soy tu girasol',
+      '🌻 Cada flor es un te quiero más',
+      '💛 679 km de distancia, pero infinitas flores de amor',
+      '🌻 Nuestro jardín de amor crece sin parar'
+    ];
+    
+    field.addEventListener('click', function(e) {
+      const rect = field.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      sunflowerCount++;
+      countDisplay.textContent = sunflowerCount;
+      
+      if (sunflowerCount === 1) {
+        fieldText.style.display = 'none';
+        counter.classList.add('opacity-100');
+        message.classList.add('opacity-100');
+      }
+      
+      // Mostrar mensaje aleatorio
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      message.textContent = randomMsg;
+      
+      // Animación de onda (ripple)
+      const ripple = document.createElement('div');
+      ripple.className = 'ripple';
+      ripple.style.left = (x - 20) + 'px';
+      ripple.style.top = (y - 20) + 'px';
+      ripple.style.width = '40px';
+      ripple.style.height = '40px';
+      field.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 800);
+      
+      // Partículas de luz
+      for (let i = 0; i < 12; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle-burst';
+        const angle = (i / 12) * Math.PI * 2;
+        const distance = 30 + Math.random() * 40;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        particle.style.cssText = `
+          left: ${x}px;
+          top: ${y}px;
+          width: ${4 + Math.random() * 4}px;
+          height: ${4 + Math.random() * 4}px;
+          background: ${['#fbbf24', '#fcd34d', '#f59e0b', '#fbbf24', '#fcd34d'][Math.floor(Math.random() * 5)]};
+          border-radius: 50%;
+          --tx: ${tx}px;
+          --ty: ${ty}px;
+          animation-duration: ${0.6 + Math.random() * 0.4}s;
+          box-shadow: 0 0 10px rgba(251, 191, 36, 0.6);
+        `;
+        field.appendChild(particle);
+        setTimeout(() => particle.remove(), 1200);
+      }
+      
+      // Crear girasol
+      const isMobile = window.innerWidth <= 640;
+      const headSize = isMobile ? 40 : 50;
+      const stemHeight = isMobile ? 40 : 60;
+      const totalHeight = headSize - 8 + stemHeight;
+      const petalOffset = isMobile ? -18 : -22;
+      const innerOffset = isMobile ? -12 : -14;
+
+      const sunflower = document.createElement('div');
+      sunflower.className = 'sunflower-container';
+      sunflower.style.left = (x - headSize / 2) + 'px';
+      sunflower.style.top = (y - totalHeight) + 'px';
+      
+      // Generar pétalos (anclados al centro de la flor)
+      let petalsHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * 360;
+        petalsHTML += `<div class="petal" style="transform: rotate(${angle}deg) translateY(${petalOffset}px);"></div>`;
+      }
+      for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * 360 + 15;
+        petalsHTML += `<div class="petal-inner" style="transform: rotate(${angle}deg) translateY(${innerOffset}px);"></div>`;
+      }
+      
+      sunflower.innerHTML = `
+        <div class="head">
+          ${petalsHTML}
+          <div class="center"></div>
+        </div>
+        <div class="stem"></div>
+      `;
+      
+      // Añadir al campo
+      field.appendChild(sunflower);
+      
+      // Pequeño retraso para que la animación de crecimiento se vea bien
+      setTimeout(() => {
+        sunflower.style.animation = 'sunflower-float 4s ease-in-out infinite';
+        sunflower.style.animationDelay = (Math.random() * 2) + 's';
+      }, 100);
+      
+      // Auto-scroll para ver el nuevo girasol si está en la parte inferior
+      if (y > field.clientHeight - 80) {
+        field.scrollTop = field.scrollHeight;
+      }
+    });
+    
+    // Efecto hover con brillo
+    field.addEventListener('mousemove', function(e) {
+      const rect = field.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      // Crear un efecto de luz que sigue al cursor (solo si hay flores)
+      if (sunflowerCount > 0) {
+        const glow = document.createElement('div');
+        glow.style.cssText = `
+          position: absolute;
+          left: ${x - 50}px;
+          top: ${y - 50}px;
+          width: 100px;
+          height: 100px;
+          background: radial-gradient(circle, rgba(251, 191, 36, 0.05), transparent);
+          border-radius: 50%;
+          pointer-events: none;
+          z-index: 1;
+          transition: all 0.1s ease;
+        `;
+        // Solo agregar si no hay uno reciente
+        const existing = field.querySelector('.cursor-glow');
+        if (existing) existing.remove();
+        glow.className = 'cursor-glow';
+        field.appendChild(glow);
+        setTimeout(() => glow.remove(), 100);
+      }
+    });
+
+    // Copy prompt function
+    function copyPrompt(element) {
+      const promptText = element.querySelector('.font-mono').innerText;
+      navigator.clipboard.writeText(promptText).then(() => {
+        const original = element.style.borderColor;
+        element.style.borderColor = '#22c55e';
+        element.style.boxShadow = '0 0 30px rgba(34, 197, 94, 0.3)';
+        setTimeout(() => {
+          element.style.borderColor = original;
+          element.style.boxShadow = '';
+        }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
